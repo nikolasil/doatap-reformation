@@ -68,15 +68,13 @@ userSchema.statics.findByCredentials = async (email, password, type) => {
 
 //Hash user's password before saving
 
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
   const user = this;
 
   if (user.isModified('password')) {
     const salt = await bcrypt.genSalt(10);
     user.password = await bcrypt.hash(user.password, salt);
   }
-
-  next();
 });
 
 const User = mongoose.model('User', userSchema);
